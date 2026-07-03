@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraQuiz | Ultimate Interactive Quiz Experience</title>
+  <meta name="description" content="Engage in a premium, beautifully crafted quiz experience across Web Development, Space Science, and History with customizable options and a built-in quiz creator.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient Background Gradients -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <div class="app-container">
+    <!-- Header Navigation -->
+    <header class="app-header">
+      <div class="logo" id="header-logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">AuraQuiz</span>
+      </div>
+      <div class="header-actions">
+        <button id="btn-leaderboard" class="btn btn-secondary" title="View Leaderboard">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M16 11V3H8v8H2v10h20V11h-6zm-6-6h4v14h-4V5zm-6 8h4v6H4v-6zm16 6h-4v-6h4v6z"/></svg>
+          Leaderboard
+        </button>
+        <button id="btn-create-quiz" class="btn btn-primary" title="Create Custom Quiz">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          Create Quiz
+        </button>
+        <button id="theme-toggle" class="btn-theme" title="Toggle Theme">
+          <!-- Sun Icon -->
+          <svg class="sun-icon icon" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.01c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+          <!-- Moon Icon -->
+          <svg class="moon-icon icon" viewBox="0 0 24 24"><path d="M12.3 22c5.42 0 9.8-4.38 9.8-9.8 0-3.37-1.7-6.34-4.28-8.1-.64-.44-1.48.15-1.28.91C17.75 9.58 16.2 13.9 12.3 16.3c-2.3 1.4-4.8 1.6-7 1.1-.73-.17-1.27.67-.78 1.22C6.9 20.8 9.4 22 12.3 22z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- 1. HOME SCREEN -->
+      <section id="home-screen" class="screen active">
+        <div class="hero-section">
+          <h1>Test Your Intellect With <span class="text-gradient">AuraQuiz</span></h1>
+          <p class="subtitle">Experience an interactive, gorgeous, and feature-filled trivia journey. Select a quiz, customize your rules, and challenge yourself!</p>
+        </div>
+
+        <div class="home-grid">
+          <!-- Quiz Setup Configurations -->
+          <div class="panel glass-panel setup-panel">
+            <h2 class="panel-title">⚙️ Quiz Settings</h2>
+            
+            <div class="settings-group">
+              <label for="select-difficulty">Difficulty Level</label>
+              <div class="custom-select-wrapper">
+                <select id="select-difficulty" class="custom-select">
+                  <option value="any">Any Difficulty</option>
+                  <option value="easy">Easy</option>
+                  <option value="medium">Medium</option>
+                  <option value="hard">Hard</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <label for="select-timer">Question Timer</label>
+              <div class="custom-select-wrapper">
+                <select id="select-timer" class="custom-select">
+                  <option value="15">15 Seconds (Normal)</option>
+                  <option value="10">10 Seconds (Fast Pace)</option>
+                  <option value="30">30 Seconds (Relaxed)</option>
+                  <option value="0">No Time Limit</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <label for="select-limit">Max Questions</label>
+              <div class="custom-select-wrapper">
+                <select id="select-limit" class="custom-select">
+                  <option value="5">5 Questions</option>
+                  <option value="10">10 Questions</option>
+                  <option value="15">15 Questions</option>
+                  <option value="0">All Questions</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="setup-illustration">
+              <div class="pulse-ring"></div>
+              <span class="illustration-emoji">💡</span>
+            </div>
+          </div>
+
+          <!-- Quiz Categories & Selection -->
+          <div class="categories-panel">
+            <h2 class="panel-title">📚 Choose Your Topic</h2>
+            <div id="quiz-list" class="quiz-grid">
+              <!-- Dynamically populated from JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PLAY SCREEN -->
+      <section id="quiz-screen" class="screen">
+        <div class="quiz-layout">
+          <!-- Top info panel -->
+          <div class="quiz-progress-header glass-panel">
+            <div class="progress-details">
+              <span class="progress-text">Question <strong id="current-q-num">1</strong> of <strong id="total-q-num">5</strong></span>
+              <span class="category-badge" id="quiz-category-badge">Web Dev</span>
+            </div>
+            
+            <!-- Horizontal Progress Bar -->
+            <div class="progress-bar-bg">
+              <div id="progress-bar-fill" class="progress-bar-fill" style="width: 20%;"></div>
+            </div>
+
+            <!-- Timer and Score Tracker -->
+            <div class="quiz-meta-row">
+              <div class="timer-display" id="timer-container">
+                <svg class="timer-svg" viewBox="0 0 36 36">
+                  <path class="timer-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path id="timer-progress" class="timer-fill" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+                <span id="timer-text" class="timer-text">15</span>
+              </div>
+              <div class="live-score">
+                <span>Score: <strong id="live-score-val" class="text-gradient">0</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Question Card -->
+          <div class="question-card glass-panel" id="question-card">
+            <div id="question-text" class="question-text">Loading question text...</div>
+            
+            <!-- Dynamic Options Area -->
+            <div id="options-container" class="options-container">
+              <!-- Loaded dynamically via JavaScript based on question type -->
+            </div>
+
+            <!-- Feedback Area (Answer explanation) -->
+            <div id="feedback-panel" class="feedback-panel hidden">
+              <div class="feedback-status">
+                <span id="feedback-icon"></span>
+                <span id="feedback-message"></span>
+              </div>
+              <p id="feedback-explanation" class="feedback-explanation"></p>
+            </div>
+          </div>
+
+          <!-- Bottom Action Buttons -->
+          <div class="quiz-actions-footer">
+            <button id="btn-quit" class="btn btn-danger-text">Quit Quiz</button>
+            <button id="btn-action" class="btn btn-primary btn-action">Submit Answer</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. RESULTS SCREEN -->
+      <section id="results-screen" class="screen">
+        <div class="results-layout">
+          <div class="results-hero glass-panel">
+            <h1 class="results-title">Quiz Completed! 🎉</h1>
+            <p id="results-quiz-name" class="results-quiz-name">Web Development Masterclass</p>
+
+            <!-- Score breakdown grid -->
+            <div class="results-grid">
+              <div class="stat-card">
+                <span class="stat-label">Final Score</span>
+                <span class="stat-value text-gradient" id="res-score">120</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Accuracy</span>
+                <span class="stat-value text-gradient" id="res-accuracy">80%</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Correct Answers</span>
+                <span class="stat-value text-gradient" id="res-correct">4 / 5</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Time Spent</span>
+                <span class="stat-value text-gradient" id="res-time">0m 45s</span>
+              </div>
+            </div>
+
+            <!-- Leaderboard Form -->
+            <div class="leaderboard-form-container" id="leaderboard-form-box">
+              <h3>🏆 Enter the Leaderboard</h3>
+              <p>Save your score to see how you stack up against others.</p>
+              <form id="leaderboard-form" class="leaderboard-form">
+                <input type="text" id="leaderboard-name" class="custom-input" placeholder="Your Name" required maxlength="20">
+                <button type="submit" class="btn btn-primary">Save Score</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Question Review Section -->
+          <div class="review-section glass-panel">
+            <h2>🔍 Detailed Question Review</h2>
+            <div class="review-list" id="review-list-container">
+              <!-- Dynamically populated review items -->
+            </div>
+          </div>
+
+          <!-- Navigation Footer -->
+          <div class="results-actions">
+            <button id="btn-restart" class="btn btn-primary">Play Again</button>
+            <button id="btn-go-home" class="btn btn-secondary">Go Home</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. QUIZ CREATOR SCREEN -->
+      <section id="creator-screen" class="screen">
+        <div class="creator-layout glass-panel">
+          <div class="creator-header">
+            <h2>🛠️ Create Custom Quiz</h2>
+            <p>Construct a custom quiz with unique questions, categories, and question types!</p>
+          </div>
+
+          <form id="quiz-creator-form">
+            <div class="creator-meta-grid">
+              <div class="form-group">
+                <label for="create-title">Quiz Title</label>
+                <input type="text" id="create-title" class="custom-input" placeholder="e.g. Marvel Universe Trivia" required>
+              </div>
+              <div class="form-group">
+                <label for="create-category">Category</label>
+                <input type="text" id="create-category" class="custom-input" placeholder="e.g. Entertainment" required>
+              </div>
+              <div class="form-group">
+                <label for="create-icon">Emoji Icon</label>
+                <input type="text" id="create-icon" class="custom-input" placeholder="e.g. 🎬" maxlength="2" required>
+              </div>
+              <div class="form-group">
+                <label for="create-desc">Description</label>
+                <input type="text" id="create-desc" class="custom-input" placeholder="A brief description of this quiz." required>
+              </div>
+            </div>
+
+            <hr class="separator">
+
+            <!-- Dynamic Question List -->
+            <div class="questions-builder-container">
+              <h3>Questions</h3>
+              <div id="builder-questions-list" class="builder-questions-list">
+                <!-- Question forms are dynamically inserted here -->
+              </div>
+              <button type="button" id="btn-add-builder-q" class="btn btn-secondary btn-full">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg> Add Question
+              </button>
+            </div>
+
+            <div class="creator-actions">
+              <button type="button" id="btn-cancel-creator" class="btn btn-secondary">Cancel</button>
+              <button type="submit" class="btn btn-primary">Save and Publish Quiz</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Leaderboard Modal -->
+  <div id="leaderboard-modal" class="modal">
+    <div class="modal-overlay" id="leaderboard-overlay"></div>
+    <div class="modal-content glass-panel">
+      <div class="modal-header">
+        <h2>🏆 Leaderboard</h2>
+        <button id="btn-close-leaderboard" class="btn-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="leaderboard-category-select-wrapper">
+          <label for="leaderboard-filter">Select Topic:</label>
+          <div class="custom-select-wrapper">
+            <select id="leaderboard-filter" class="custom-select">
+              <!-- Dynamically filled categories -->
+            </select>
+          </div>
+        </div>
+        <div class="table-container">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th style="width: 10%">Rank</th>
+                <th style="width: 45%">Player</th>
+                <th style="width: 25%">Score</th>
+                <th style="width: 20%">Date</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-table-body">
+              <!-- Dynamically populated from LocalStorage -->
+            </tbody>
+          </table>
+        </div>
+        <div class="leaderboard-actions">
+          <button id="btn-clear-leaderboard" class="btn btn-danger-text">Reset Leaderboard</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
